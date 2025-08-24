@@ -10,7 +10,6 @@
         }
     });
 
-
     // Smooth scrolling on the navbar links
     $(".navbar-nav a, .btn-scroll").on('click', function (event) {
         if (this.hash !== "") {
@@ -27,7 +26,6 @@
         }
     });
 
-
     // Scroll to Bottom
     $(window).scroll(function () {
         if ($(this).scrollTop() > 100) {
@@ -36,7 +34,6 @@
             $('.scroll-to-bottom').fadeIn('slow');
         }
     });
-
 
     // Portfolio isotope and filter
     var portfolioIsotope = $('.portfolio-container').isotope({
@@ -49,7 +46,6 @@
 
         portfolioIsotope.isotope({filter: $(this).data('filter')});
     });
-    
     
     // Back to top button
     $(window).scroll(function () {
@@ -64,7 +60,6 @@
         return false;
     });
 
-
     // Gallery carousel
     $(".gallery-carousel").owlCarousel({
         autoplay: false,
@@ -77,24 +72,13 @@
             '<i class="fa fa-angle-right" aria-hidden="true"></i>'
         ],
         responsive: {
-            0:{
-                items:1
-            },
-            576:{
-                items:2
-            },
-            768:{
-                items:3
-            },
-            992:{
-                items:4
-            },
-            1200:{
-                items:5
-            }
+            0:{ items:1 },
+            576:{ items:2 },
+            768:{ items:3 },
+            992:{ items:4 },
+            1200:{ items:5 }
         }
     });
-
 
     // Testimonials carousel
     $(".testimonial-carousel").owlCarousel({
@@ -109,6 +93,67 @@
             '<i class="fa fa-angle-right" aria-hidden="true"></i>'
         ],
     });
-    
+
+    // Header carousel continuous rotation
+    $('#header-carousel').carousel({
+        interval: 2000,   // 2 sec = 2000ms
+        ride: 'carousel',
+        pause: false,    // never stop on hover
+        wrap: true       // keep cycling
+    });
+
 })(jQuery);
 
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('.counter');
+    let counted = false; // ensure counting happens only once
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting && !counted) {
+                counters.forEach(counter => {
+                    const updateCount = () => {
+                        const target = +counter.getAttribute('data-target');
+                        const count = +counter.innerText;
+                        const increment = target / 100;
+
+                        if(count < target) {
+                            counter.innerText = Math.ceil(count + increment);
+                            setTimeout(updateCount, 20);
+                        } else {
+                            counter.innerText = target + (target > 1 ? '+' : '');
+                        }
+                    }
+                    updateCount();
+                });
+                counted = true;
+            }
+        });
+    }, { threshold: 0.5 }); // trigger when 50% visible
+
+    const aboutSection = document.getElementById('about');
+    observer.observe(aboutSection);
+});
+
+$(document).ready(function(){
+  $(".gallery-carousel").owlCarousel({
+    loop:true,
+    margin:15,
+    nav:false,
+    dots:false,
+    autoplay:true,
+    autoplayTimeout:1,          // no waiting
+    autoplaySpeed:2000,         // speed of continuous slide (2s for full move)
+    slideTransition:'linear',   // makes it smooth continuous
+    smartSpeed:2000,
+    autoplayHoverPause:true,
+    responsive:{
+      0:{ items:1 },
+      576:{ items:2 },
+      768:{ items:3 },
+      992:{ items:4 }
+    }
+  });
+});
